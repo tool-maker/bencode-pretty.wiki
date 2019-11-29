@@ -1,4 +1,4 @@
-For Transmission, when moving torrent data to a new slot, you can copy the metadata folder to the new slot along with the torrent data. If you don't know where the Transmission metadata is on your old slot you should be able to find it using "find ~ -name resume". The Transmission profile folder should look something like this inside:
+For Transmission, when moving torrent data to a new slot, you can copy the metadata folder to the new slot along with the torrent data. If you don't know where the Transmission metadata is on your old slot you should be able to find it using "find ~ -type d -name resume". The Transmission profile folder should look something like this inside:
 ```
 [.../config] ls -1
 blocklists
@@ -37,7 +37,10 @@ ls -l
 pushd bencode-pretty
 ls -l
 
-find ~ -name resume
+# if this finds more than one folder, choose one to use
+#   with many_prettiest.sh below
+
+find ~ -type d -name resume
 
 #rm many_resume.txt
 

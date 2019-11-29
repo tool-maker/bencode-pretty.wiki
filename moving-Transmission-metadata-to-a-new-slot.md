@@ -12,6 +12,8 @@ You want to bring the "torrents" and "resume" sub-folders from your old slot to 
 
 The possible difficulty is that the full path name of your home folder will appear in the metadata files of the "resume" sub-folder as the location of the torrent data. And this may change from one slot to another.
 
+The metadata files containing the home folder path are "bencoded", like torrent metadata files. All strings have a length right in front of them. They are not just in quotes in the usual way. So when you change a string's length you have to adjust that length value too. And this length will be different for each string. And we typically have to edit hundreds of metadata files at once.
+
 I wrote something a while back to help with moving data from one slot (or provider) to another when the home folder name changes.  What I wrote was for making a mass change to the home folder name. Here is what I wrote:
 
 https://github.com/tool-maker/bencode-pretty

@@ -46,7 +46,7 @@ find ~ -type d -name resume
 
 #rm many_resume.txt
 
-bash bencode_many_prettiest.sh `find ~ -name resume` | tee many_resume.txt
+bash bencode_many_prettiest.sh `find ~ -type d -name resume` | tee many_resume.txt
 ls -l
 
 less -S many_resume.txt
